@@ -1,0 +1,8 @@
+# 站点标题，浏览器标签和页头都会用它
+title: 蝠池茶园
+# 站点网址，hexo 生成绝对链接时用，必须和 CNAME 里的域名一致
+url: https://smallbat.cn
+# 站点语言，主题自带 zh-CN 的菜单和页脚翻译
+language: zh-CN
+# 使用的主题，对应 themes/ 目录下的文件夹名
+theme: YoruKumo
