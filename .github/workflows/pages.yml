@@ -1,0 +1,54 @@
+# 工作流名字，显示在仓库的 Actions 页面
+name: Pages
+# 触发条件
+on:
+  # 只有推送到 main 分支时才触发；功能分支推上去不跑
+  push:
+    branches: [main]
+  # 允许在 Actions 页面手动点一次，方便在功能分支上验证；它不是分支触发
+  workflow_dispatch:
+# 工作流权限
+permissions:
+  # 只读仓库代码
+  contents: read
+  # 允许发布到 GitHub Pages
+  pages: write
+  # 发布 Pages 需要的令牌
+  id-token: write
+# 同一时间只跑一个发布；不打断正在跑的那次
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  # 第一步：构建
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 把仓库代码拉下来
+      - uses: actions/checkout@v4
+      # 装 Node
+      - uses: actions/setup-node@v4
+        with:
+          # 锁 20；本机是 24，Actions 里用 20 更稳
+          node-version: 20
+      # 根目录按 package-lock.json 装依赖
+      - run: npm ci
+      # 主题目录单独装依赖；hexo 不会自动装主题的依赖
+      - run: npm ci
+        working-directory: themes/YoruKumo
+      # 生成 public/
+      - run: npx hexo g
+      # 把 public/ 打包成 Pages 制品
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  # 第二步：发布
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
