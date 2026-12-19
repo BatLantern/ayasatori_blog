@@ -29,19 +29,19 @@ footer:
   # 页脚运行计时器的起始时间；带时区是因为主题直接把它交给 new Date()，裸日期会按 UTC 算，差 8 小时
   # 加引号是必须的：不加的话 YAML 会把它解析成日期对象，模板里会输出成 JS 不一定认的写法
   since: '2024-05-25T08:00:00+08:00'
-  authorLink: https://github.com/asukacc
+  authorLink: https://github.com/BatLantern
   themeLink: https://github.com/asukacc/YoruKumo
 
 # 关于页面配置
 about:
-  name: 'Plutavian'
-  description: '摸鱼爱好者'
+  name: 'BatCat'
+  description: '一只喜欢在树枝上睡觉的蝙蝠猫'
   avatar: /images/avatar.jpg
-  email: 'plutavian@gmail.com'
-  wechat: 'wechat'
-  qq: 'qq'
-  github: 'https://github.com/asukacc'
-  linkedin: 'https://www.linkedin.com'
+  # email: 'plutavian@gmail.com'
+  # wechat: 'wechat'
+  # qq: 'qq'
+  github: 'https://github.com/BatLantern'
+  # linkedin: 'https://www.linkedin.com'
 
 # GSAP 动画配置 | GSAP Animations Configuration
 gsap:

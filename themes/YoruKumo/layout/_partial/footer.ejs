@@ -24,6 +24,10 @@
 
     const timeDiff = currentTime - startTime;
     const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    // 按 365 天算一年，从总天数里拆出整年数（不考虑闰年）
+    const years = Math.floor(days / 365);
+    // 去掉整年之后余下的天数
+    const restDays = days % 365;
     const hours = Math.floor(
       (timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
     );
@@ -31,13 +35,15 @@
     const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
 
     const dayStr = '<%= __("footer.day") %>';
+    // 年数后面跟的单位，取自语言文件里的 footer.year
+    const yearStr = '<%= __("footer.year") %>';
     const hourStr = '<%= __("footer.hour") %>';
     const minuteStr = '<%= __("footer.minute") %>';
     const secondStr = '<%= __("footer.second") %>';
 
     document.getElementById(
       'runtime'
-    ).innerHTML = `${days}${dayStr}${hours}${hourStr}${minutes}${minuteStr}${seconds}${secondStr}`;
+    ).innerHTML = `${years}${yearStr}${restDays}${dayStr}${hours}${hourStr}${minutes}${minuteStr}${seconds}${secondStr}`;
   }
 
   // 初始运行
@@ -45,4 +51,3 @@
   // 每秒更新一次
   setInterval(calculateRuntime, 1000);
 </script>
-

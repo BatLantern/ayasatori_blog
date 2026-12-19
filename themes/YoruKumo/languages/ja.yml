@@ -40,6 +40,7 @@ stats:
 
 footer:
   runtime: '稼働時間'
+  year: ' 年 '
   day: ' 日 '
   hour: ' 時間 '
   minute: ' 分 '
