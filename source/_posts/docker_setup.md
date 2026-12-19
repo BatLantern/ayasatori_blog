@@ -8,7 +8,7 @@ categories:
 tags:
   - Linux
   - Docker
-  - 阿里云 ACR
+  - ACR
 description: 一篇关于如何在 linux 上快速安装 docker 的备忘录，适用于无法直接安装 docker 或无法直接拉取镜像的机器。
 ---
 
@@ -28,8 +28,6 @@ dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-co
 # 安装完成后把 docker 设为开机自启，并立即开启 docker
 systemctl enable docker --now
 ```
-
----
 
 ## 配置镜像加速器
 
@@ -56,8 +54,6 @@ docker --version
 docker images
 ```
 
----
-
 ## 镜像拉取与存放
 
 因为拉取镜像或者找镜像真的很麻烦。所以以下提供两种方法：
@@ -78,8 +74,6 @@ docker push [镜像地址]/[镜像名称]:[镜像版本号]
 # 以后按需拉取所需要的镜像，不用找来找去。实在需要更新镜像版本再重新拉一次
 docker pull [镜像地址]/[镜像名称]:[镜像版本号]
 ```
-
----
 
 ## 总结
 
