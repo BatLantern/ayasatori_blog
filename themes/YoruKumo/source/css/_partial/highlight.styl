@@ -1,0 +1,193 @@
+// macOS / iOS Liquid Glass Dark Code Container
+figure.highlight
+  position relative
+  background rgba(22, 24, 34, 0.88)
+  backdrop-filter blur(20px) saturate(160%)
+  -webkit-backdrop-filter blur(20px) saturate(160%)
+  border 1px solid rgba(255, 255, 255, 0.12)
+  border-radius 18px
+  margin 1.5rem 0
+  box-shadow 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)
+  overflow hidden
+  font-family ui-monospace, SFMono-Regular, Menlo, Consolas, Monaco, Fira Code, monospace
+  font-size 0.85rem
+  line-height 1.65
+  max-width 100%
+
+  table
+    width 100% !important
+    table-layout fixed !important
+    border-collapse collapse !important
+    margin 0 !important
+    padding 0 !important
+    border none !important
+    background transparent !important
+    border-radius 0 !important
+
+  td
+    padding 0 !important
+    border none !important
+
+  pre
+    margin 0 !important
+    padding 0 !important
+    background transparent !important
+    // 代码文字的基础色。主题只给一部分 token 上色，其余文字继承 pre 的颜色，
+    // 而 .post-page .post-content pre 把颜色设成 var(--text-color)，浅色模式下是深色，压在深色代码块上就看不见了。
+    // 必须带 !important：那条规则的选择器优先级比 figure.highlight pre 高，不带压不过它。
+    color #cdd6f4 !important
+    border none !important
+    font-family inherit !important
+    line-height inherit !important
+    white-space pre !important
+    word-break normal !important
+    overflow-wrap normal !important
+    word-wrap normal !important
+
+  code
+    margin 0 !important
+    padding 0 !important
+    background transparent !important
+    border none !important
+    font-family inherit !important
+    line-height inherit !important
+    white-space pre !important
+    word-break normal !important
+    overflow-wrap normal !important
+    word-wrap normal !important
+
+  .line
+    display block
+    line-height 1.65
+    min-height 1.65em
+    white-space pre !important
+    word-break normal !important
+    overflow-wrap normal !important
+    word-wrap normal !important
+
+  br
+    display none
+
+  // Frosted Glass Window Toolbar
+  .code-toolbar
+    display flex
+    justify-content space-between
+    align-items center
+    background rgba(255, 255, 255, 0.04)
+    padding 0.65rem 1rem
+    border-bottom 1px solid rgba(255, 255, 255, 0.08)
+    user-select none
+
+    .code-dots
+      display flex
+      gap 7px
+
+      .code-dot
+        width 11px
+        height 11px
+        border-radius 50%
+        display inline-block
+        box-shadow inset 0 1px 1px rgba(255, 255, 255, 0.35)
+
+        &.red
+          background #ff5f57
+        &.yellow
+          background #febc2e
+        &.green
+          background #28c840
+
+    .code-meta
+      display flex
+      align-items center
+      gap 10px
+
+      .code-lang
+        color #8e95b0
+        font-size 0.72rem
+        font-weight 600
+        text-transform uppercase
+        letter-spacing 0.06em
+
+      .code-copy-btn
+        background rgba(255, 255, 255, 0.08)
+        border 1px solid rgba(255, 255, 255, 0.14)
+        color #c7cde3
+        padding 3px 10px
+        border-radius 9999px
+        font-size 0.72rem
+        font-weight 500
+        cursor pointer
+        transition all 0.25s var(--ease-ios)
+        font-family inherit
+
+        &:hover
+          background rgba(255, 255, 255, 0.16)
+          color #ffffff
+          border-color rgba(255, 255, 255, 0.26)
+
+        &.copied
+          background rgba(40, 200, 64, 0.2)
+          border-color rgba(40, 200, 64, 0.4)
+          color #86efac
+
+  // Gutter & line numbers
+  td.gutter
+    background rgba(0, 0, 0, 0.18)
+    color #646a82
+    text-align right !important
+    padding 0.85rem 0.85rem !important
+    user-select none
+    border-right 1px solid rgba(255, 255, 255, 0.06) !important
+    width 42px
+
+    .line
+      display block
+
+  // Code body
+  td.code
+    padding 0.85rem 1.1rem !important
+    background transparent
+    color #e2e8f0
+    overflow-x auto
+
+    &::-webkit-scrollbar
+      height 6px
+    &::-webkit-scrollbar-track
+      background transparent
+    &::-webkit-scrollbar-thumb
+      background rgba(255, 255, 255, 0.16)
+      border-radius 9999px
+      &:hover
+        background rgba(255, 255, 255, 0.28)
+
+    pre
+      overflow visible
+
+  // Syntax highlighting (Catppuccin Mocha)
+  .comment, .quote
+    color #6c7086
+    font-style italic
+
+  .keyword, .selector-tag, .addition
+    color #cba6f7
+
+  .string, .meta .string, .doctag
+    color #a6e3a1
+
+  .number, .literal
+    color #fab387
+
+  .title, .title.function_, .section
+    color #89b4fa
+
+  .params, .attr
+    color #94e2d5
+
+  .built_in, .type
+    color #f9e2af
+
+  .bullet, .symbol, .attribute
+    color #f5c2e7
+
+  .operator
+    color #89dceb

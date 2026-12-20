@@ -1,0 +1,56 @@
+# ---------- AI 助手 / Agent 相关 ----------
+agents.md
+AGENTS.md
+
+.agent/
+.ai/
+.cursor/
+.windsurf/
+.claude/
+.continue/
+.copilot/
+.roo/
+.cline/
+.aider/
+.aider*
+.dsh/
+
+docs/ai/
+ai-docs/
+AI_NOTES.md
+
+# ---------- 临时文件 ----------
+tmp/
+temp/
+.cache/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------- 测试 ----------
+tests/
+test/
+__tests__/
+coverage/
+.nyc_output/
+
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+build/
+out/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---------- Hexo ----------
+# hexo clean 之后的构建输出，线上由 GitHub Actions 生成，不入库
+public/
+# hexo 的本地缓存数据库，每次构建都会重写
+db.json
+
+# ---------- 环境配置 ----------
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,52 @@
+# 网站 | website
+favicon: /images/favicon.ico
+logo:
+# 页头显示的文字标题，没有 logo 图片时用它；改成原站标题
+title: 蝠池茶园
+
+# 菜单 | menu
+menu:
+  Home: /
+  Posts: /posts
+  Stats: /stats
+  About: /about
+
+# 轮播图 | swiper
+swiper:
+  image: /images/swiper.jpg
+  title: 轮播图
+
+# 页面布局
+layout:
+  stats: stats
+  archive: archive
+  category: category
+  about: about
+
+# 页脚 | footer
+footer:
+  count:
+  # 页脚运行计时器的起始时间；带时区是因为主题直接把它交给 new Date()，裸日期会按 UTC 算，差 8 小时
+  # 加引号是必须的：不加的话 YAML 会把它解析成日期对象，模板里会输出成 JS 不一定认的写法
+  since: '2024-05-25T08:00:00+08:00'
+  authorLink: https://github.com/BatLantern
+  themeLink: https://github.com/asukacc/YoruKumo
+
+# 关于页面配置
+about:
+  name: 'BatCat'
+  description: '一只喜欢在树枝上睡觉的蝙蝠猫'
+  avatar: /images/avatar.jpg
+  # email: 'plutavian@gmail.com'
+  # wechat: 'wechat'
+  # qq: 'qq'
+  github: 'https://github.com/BatLantern'
+  # linkedin: 'https://www.linkedin.com'
+
+# GSAP 动画配置 | GSAP Animations Configuration
+gsap:
+  enable: true # 是否启用 GSAP 动画
+  entrance_stagger: 0.08 # 列表项进场动画交错时间 (秒)
+  scroll_trigger: true # 是否启用滚动触发渐现动画
+  parallax: true # 是否启用顶部 Banner 视差滚动效果
+  hover_effect: true # 是否启用卡片悬浮 GSAP 交互效果

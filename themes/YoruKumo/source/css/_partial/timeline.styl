@@ -1,0 +1,173 @@
+.timeline-wrapper
+  position relative
+  display flex
+  flex-direction column
+
+.timeline-item, .timeline-year-node
+  display flex
+  position relative
+
+.timeline-item
+  padding-bottom 1.5rem
+
+.timeline-date
+  width 92px
+  flex-shrink 0
+  text-align right
+  padding-top 1.35rem
+  padding-right 0.35rem
+  font-family -apple-system, BlinkMacSystemFont, "SF Pro Text", "LXGW WenKai", sans-serif
+  font-variant-numeric tabular-nums
+  user-select none
+  display flex
+  flex-direction column
+  align-items flex-end
+
+  .timeline-date-md
+    font-size 0.94rem
+    color var(--text-color)
+    font-weight 600
+    line-height 1.2
+    letter-spacing -0.01em
+
+  .timeline-date-year
+    font-size 0.74rem
+    color var(--secondary-text-color)
+    font-weight 500
+    line-height 1.2
+    margin-top 0.22rem
+
+.timeline-axis
+  position relative
+  width 44px
+  flex-shrink 0
+  display flex
+  justify-content center
+
+  &::before
+    content ''
+    position absolute
+    top 0
+    bottom 0
+    left 50%
+    width 2px
+    background linear-gradient(180deg, var(--glass-border) 0%, var(--primary-border) 50%, var(--glass-border) 100%)
+    transform translateX(-50%)
+    opacity 0.75
+
+.timeline-dot
+  position absolute
+  top 1.7rem
+  left 50%
+  width 10px
+  height 10px
+  border-radius 50%
+  background var(--primary-color)
+  border 2.5px solid var(--surface-solid)
+  transform translateX(-50%)
+  z-index 2
+  box-shadow 0 0 0 3px var(--primary-soft), 0 0 12px var(--primary-glow)
+  transition transform 0.3s var(--ease-ios), box-shadow 0.3s var(--ease-ios)
+
+  &::after
+    content ''
+    position absolute
+    top 50%
+    left 50%
+    width 100%
+    height 100%
+    border-radius 50%
+    background var(--primary-color)
+    transform translate(-50%, -50%)
+    z-index -1
+    opacity 0.25
+    animation timeline-pulse 2.4s infinite ease-in-out
+
+.timeline-content
+  flex 1
+  min-width 0
+  padding-left 0.85rem
+
+.timeline-item
+  .postItem-date
+    display none
+
+// Year Pill Header Node
+.timeline-year-node
+  padding-top 1rem
+  padding-bottom 1.35rem
+  align-items center
+
+  .timeline-year-text
+    display inline-flex
+    align-items center
+    padding 0.38rem 1.15rem
+    border-radius var(--radius-pill)
+    liquid-glass-pill()
+    font-size 1.25rem
+    font-weight 700
+    letter-spacing -0.02em
+    font-variant-numeric tabular-nums
+    color var(--text-color)
+    line-height 1.2
+
+.timeline-year-dot
+  position absolute
+  top 50%
+  left 50%
+  transform translate(-50%, -50%)
+  width 16px
+  height 16px
+  border-radius 50%
+  background linear-gradient(135deg, var(--primary-color), var(--primary-hover))
+  border 3px solid var(--surface-solid)
+  z-index 2
+  box-shadow 0 0 0 4px var(--primary-soft), 0 4px 14px var(--primary-glow)
+
+// Endpoints of timeline rail
+.timeline-wrapper
+  .timeline-year-node:first-child
+    .timeline-axis::before
+      top 50%
+
+  .timeline-item:last-child
+    .timeline-axis::before
+      bottom calc(100% - 1.7rem)
+
+@media (max-width: 768px)
+  .timeline-date
+    display none
+
+  .timeline-axis
+    width 28px
+
+  .timeline-content
+    padding-left 0.5rem
+
+  .timeline-item
+    padding-bottom 1.1rem
+    .postItem-date
+      display block
+
+  .timeline-year-node
+    padding-top 1.25rem
+    padding-bottom 0.85rem
+
+    .timeline-year-dot
+      width 13px
+      height 13px
+
+    .timeline-year-text
+      font-size 1.1rem
+      padding 0.3rem 0.95rem
+
+@keyframes timeline-pulse
+  0%
+    transform translate(-50%, -50%) scale(1)
+    opacity 0.42
+  55%
+    transform translate(-50%, -50%) scale(2.4)
+    opacity 0
+  100%
+    transform translate(-50%, -50%) scale(1)
+    opacity 0

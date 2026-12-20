@@ -1,0 +1,50 @@
+activeTitle: 'biubiu-在这里哦'
+inactiveTitle: '|ω･`)暗中观察'
+
+
+menu:
+  Home: 主页
+  Posts: 书籍
+  Stats: 统计
+  About: 茶室
+  Category: 分类
+  Archive: 归档
+  Tag: 标签
+
+post:
+  list: 书籍列表
+  count: '%s 本'
+  untitled: '(无题)'
+
+about:
+  contact: 联络方式
+  social: 社交平台
+  copied: "已复制！"
+  copy_failed: "复制失败，请手动复制"
+
+
+stats:
+  all: 全部
+  yearToCategory: 年份
+  categoryToTag: 分类
+  tip: '提示：点击年份、分类或标签可跳转查看对应书籍'
+  loading: 图表加载中...
+  noArticles: 没有找到书籍...
+  noChartData: 没有关联图表...
+  layoutError: 图表布局计算出错
+  flowPath: 关联流向路径
+  relatedArticles: 篇关联书籍
+  archiveYear: 归档年份
+  articleCategory: 书籍分类
+  tagCategory: 标签类别
+  containsArticles: '包含书籍：'
+  clickHint: 点击可跳转查看对应归档
+
+footer:
+  runtime: "茶室已营业"
+  year: " 年 "
+  day: " 天 "
+  hour: " 小时 "
+  minute: " 分 "
+  second: " 秒"
+
